@@ -159,21 +159,22 @@
 %%       file, the icon name is pasted
 %% v1.7: Some tweaks/corrections so that accsupp is for icons only
 %% v1.7.1: Bugfix to support some symbol commands e.g. academicons commands 
+\def\altacv@infolabel{info}
 \ExplSyntaxOn
 \NewDocumentCommand{\printinfo}{m m o}{%
   \IfNoValueTF{#3}{%
     \mbox{\textcolor{accent}%
-    {\BeginAccSupp{method=escape,ActualText={\detokenize{#1}:}}\normalfont #1\EndAccSupp{}}%
+    {\BeginAccSupp{method=pdfstringdef,ActualText={\altacv@infolabel\c_colon_str\c_space_tl}}\normalfont #1\EndAccSupp{}}%
     ~\utffriendlydetokenize{#2}\hspace{2em}}%
   }{%
      \if@withhyper%
       \mbox{\textcolor{accent}%
-      {\BeginAccSupp{method=escape,ActualText={\detokenize{#1}:}}\normalfont #1\EndAccSupp{}}%
+      {\BeginAccSupp{method=pdfstringdef,ActualText={\altacv@infolabel\c_colon_str\c_space_tl}}\normalfont #1\EndAccSupp{}}%
       ~\href{#3}{\utffriendlydetokenize{#2}}\hspace{2em}}
      \else%
        \ClassWarning{Please specify [withhyper] option to enable hyperlinks. Printing out full hyperlink prefix #1 for now.}%
       \mbox{\textcolor{accent}
-      {\BeginAccSupp{method=escape,ActualText={\detokenize{#1}:}}\normalfont #1\EndAccSupp{}}%
+      {\BeginAccSupp{method=pdfstringdef,ActualText={\altacv@infolabel\c_colon_str\c_space_tl}}\normalfont #1\EndAccSupp{}}%
       ~{\utffriendlydetokenize{#3#2}}\hspace{2em}}%
      \fi%
   }%
@@ -191,20 +192,20 @@
     { \csdef{#2}##1##2{%
         \if@withhyper
           \IfNoValueTF {##2}
-            {\printinfo{\csuse{#2 symbol}}{##1}}%
-            {\printinfo{\csuse{#2 symbol}}{##1}[##2]}%
+            {\def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}}%
+            {\def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}[##2]}%
         \else
-          \printinfo{\csuse{#2 symbol}}{##1}%
+          \def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}%
         \fi%
       }%
     }
     { \csdef{#2}##1{%
         \if@withhyper
           \IfNoValueTF {#4}
-            {\printinfo{\csuse{#2 symbol}}{##1}}%
-            {\printinfo{\csuse{#2 symbol}}{##1}[\csuse{#2 hyperprefix}##1]}%
+            {\def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}}%
+            {\def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}[\csuse{#2 hyperprefix}##1]}%
         \else
-          \printinfo{\csuse{#2 symbol}}{##1}%
+          \def\altacv@infolabel{#2}\printinfo{\csuse{#2 symbol}}{##1}%
         \fi%
       }%
     }
