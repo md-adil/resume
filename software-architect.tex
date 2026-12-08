@@ -1,5 +1,5 @@
 \documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
-\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+\geometry{left=1.25cm,right=1.25cm,top=1.2cm,bottom=1.2cm,columnsep=1.2cm}
 
 \iftutex
   % If using xelatex or lualatex:
@@ -11,6 +11,28 @@
   \usepackage[rm]{roboto}
   \usepackage[defaultsans]{lato}
   \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+% Keep words whole and ligatures readable as plain letters, so ATS parsers can match keywords.
+\AtBeginDocument{\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfglyphtounicode{ff}{0066 0066}
+  \pdfglyphtounicode{fi}{0066 0069}
+  \pdfglyphtounicode{fl}{0066 006C}
+  \pdfglyphtounicode{ffi}{0066 0066 0069}
+  \pdfglyphtounicode{ffl}{0066 0066 006C}
+  \pdfglyphtounicode{uniFB00}{0066 0066}
+  \pdfglyphtounicode{uniFB01}{0066 0069}
+  \pdfglyphtounicode{uniFB02}{0066 006C}
+  \pdfglyphtounicode{uniFB03}{0066 0066 0069}
+  \pdfglyphtounicode{uniFB04}{0066 0066 006C}
+  \pdfglyphtounicode{f_f}{0066 0066}
+  \pdfglyphtounicode{f_i}{0066 0069}
+  \pdfglyphtounicode{f_l}{0066 006C}
+  \pdfglyphtounicode{f_f_i}{0066 0066 0069}
+  \pdfglyphtounicode{f_f_l}{0066 0066 006C}
+  \pdfgentounicode=1
 \fi
 
 \definecolor{SlateGrey}{HTML}{2E2E2E}
@@ -57,15 +79,12 @@ full-stack systems.
 
 \smallskip
 
-Led \textbf{organization-wide architectural initiatives} — micro-frontend, GitOps,
-observability, and performance optimization — cutting deployment time by \textbf{80\%},
-MTTR by \textbf{85\%}, and infrastructure cost by \textbf{40\%}. Active open-source
-contributor with \textbf{15+ npm packages} and \textbf{2k+ weekly downloads}.
+Led \textbf{organization-wide architectural initiatives} — micro-frontends, GitOps, a shared design
+system, and performance — cutting deployment time by \textbf{80\%} and image size by \textbf{99\%}. Author of \textbf{25+ npm packages}.
 
 \smallskip
 
-\textbf{Self-taught engineer} — Commerce graduate who turned a passion for building things
-into a 12-year engineering career through open source, real systems, and hands-on work.
+\textbf{Self-taught engineer} — a Commerce graduate who built this career through open source and real systems.
 
 \medskip
 
@@ -75,42 +94,50 @@ into a 12-year engineering career through open source, real systems, and hands-o
 {\small Promoted: Sr. Software Engineer (2020) → Architect (2022) → Sr. Software Architect (2023)}
 
 \begin{itemize}
-\item Leading the \textbf{Wellness, Health Vault, VoucherRx, and Comms} squads; delivering a B2B2C pharmacy platform — third-party provider integrations (Tata1mg, Pillo, Evital), corporate package management, and B2B employee health benefit flows.
+\item Leading the \textbf{Wellness, Health Vault, VoucherRx, and Comms} squads; delivering a B2B2C pharmacy platform with provider integrations (Tata1mg, Pillo, Evital) and employee health benefits.
 \item Led the Smart Reports \& OCR team; architected the Python service (FastAPI, Pillow, Pandas) processing \textbf{100K+ medical documents/month}, with domain-driven structure and \textbf{uv} for dependency management.
-\item Built \href{https://design.bajajfinservhealth.in}{Capsule} — in-house UI component library used by \textbf{15+ teams}, achieving \textbf{99\% Lighthouse score} and \textbf{2–3× faster} feature development.
+\item Built \href{https://design.bajajfinservhealth.in}{Capsule} — UI component library used by \textbf{15+ teams}; \textbf{99\% Lighthouse score}, \textbf{2–3× faster} delivery.
 \item Designed micro-frontend architecture and ArgoCD GitOps pipeline for \textbf{600+ microservices}; rebuilt public frontend with Next.js, improving SEO by \textbf{300\%} for \textbf{1M+ users}.
 \item Cut deployment time \textbf{10min → 2min (80\%)} and reduced container image size by \textbf{99\%}.
-\item Reduced MTTR \textbf{4+ hours → 30 minutes (85\%)} and infrastructure cost by \textbf{40\%} through end-to-end observability (tracing, centralized logging, metrics) and right-sizing.
 \end{itemize}
 
-{\small\cvtag{TypeScript} \cvtag{React} \cvtag{Next.js} \cvtag{Node.js} \cvtag{Kubernetes} \cvtag{ArgoCD} \cvtag{Kafka} \cvtag{Python} \cvtag{FastAPI}}
+{\small\cvtag{TypeScript} \cvtag{React} \cvtag{Next.js} \cvtag{Node.js} \cvtag{Nest.js} \cvtag{Kubernetes} \cvtag{ArgoCD} \cvtag{Kafka} \cvtag{Python} \cvtag{FastAPI} \cvtag{Langfuse}}
 
 \medskip
 
 \cvevent{Tech Lead \& Full Stack Engineer}{BigRadar}{Apr 2017 -- Oct 2020}{Delhi, India}
 
 \begin{itemize}
-\item Owned end-to-end product engineering: system design, backend, frontend, and cloud deployments.
+\item Owned end-to-end product engineering (system design, backend, frontend, cloud deployments), partnering directly with founders to ship fast and onboard the first customers.
 \item Architected a multi-tenant SaaS platform from scratch — data models, APIs, and real-time features.
 \item Built internal frameworks (MongoDB ORM, Express wrapper) that cut boilerplate and improved team consistency.
-\item Partnered directly with founders to iterate quickly, ship features, and onboard the first customers.
 \end{itemize}
 
-{\small\cvtag{Node.js} \cvtag{React} \cvtag{TypeScript} \cvtag{MongoDB} \cvtag{Express.js}}
+{\small\cvtag{Node.js} \cvtag{React} \cvtag{Next.js} \cvtag{TypeScript} \cvtag{MongoDB} \cvtag{Express.js} \cvtag{Redis} \cvtag{WebSockets}}
+
+\medskip
+
+\cvevent{Co-founder \& Tech Lead (Part-time)}{Bigly Technology Pvt. Ltd.}{Mar 2017 -- Oct 2020}{}
+
+\begin{itemize}
+\item Co-founded a social-commerce platform for online sellers; owned system design, dashboards, and APIs.
+\item Scaled AWS infrastructure (load balancing, Redis caching, horizontal scaling) to \textbf{\textasciitilde10k req/sec}; led \textbf{5 developers} to \textbf{1M+ Android downloads} and \textbf{\textasciitilde INR 1 Cr monthly revenue}.
+\end{itemize}
+
+{\small\cvtag{PHP} \cvtag{Laravel} \cvtag{MySQL} \cvtag{Redis} \cvtag{AWS}}
 
 \medskip
 
 \cvevent{Sr. Software Engineer}{Edunuts}{Aug 2015 -- Apr 2017}{Delhi, India}
 \begin{itemize}
-\item Replaced the legacy stack with Laravel \& Slim, speeding up development and improving maintainability.
+\item Replaced the legacy stack with Laravel \& Slim, adding coding standards and a modular architecture.
 \item Optimized MySQL schema and indexes, improving query performance and reducing load failures.
-\item Introduced coding standards and a modular architecture.
 \end{itemize}
-{\small\cvtag{PHP} \cvtag{Laravel} \cvtag{Slim} \cvtag{MySQL} \cvtag{Node.js} \cvtag{MongoDB}}
+{\small\cvtag{PHP} \cvtag{Laravel} \cvtag{Slim} \cvtag{MySQL} \cvtag{Node.js} \cvtag{MongoDB} \cvtag{Redis}}
 
 \medskip
 
-{\small\textbf{Early Career (2013 -- 2015):} freelance \& full-stack web development (Apka Akhbar, Guru Infoways) — content and e-commerce platforms built solo with PHP, Laravel, and MySQL.}
+{\small\textbf{Early Career (2013 -- 2015):} freelance \& full-stack web development (Apka Akhbar, Guru iNfoways) — content and e-commerce platforms built solo with PHP, Laravel, and MySQL.}
 
 \medskip
 
@@ -126,7 +153,7 @@ into a 12-year engineering career through open source, real systems, and hands-o
 
 \smallskip
 
-\skillsection{DevOps / Cloud}{Kubernetes, Docker, ArgoCD, GitOps, AWS, GCP}
+\skillsection{DevOps / Cloud}{Kubernetes, Docker, Terraform, Helm, ArgoCD, GitOps, Jenkins, GitHub Actions, AWS, Azure, GCP}
 
 \smallskip
 
@@ -138,7 +165,7 @@ into a 12-year engineering career through open source, real systems, and hands-o
 
 \smallskip
 
-\skillsection{Observability / Tools}{Grafana Stack, Prometheus, ELK Stack, Loki, Tempo}
+\skillsection{Observability / Tools}{Grafana Stack, Prometheus, ELK Stack, Loki, Tempo, Langfuse}
 
 \smallskip
 
@@ -151,48 +178,57 @@ into a 12-year engineering career through open source, real systems, and hands-o
 \cvevent{PHP-FPM → Laravel Octane Migration}{EdTech Platform}{}{}
 {\small\textbf{Challenge:}} Slow responses (800ms avg), poor concurrency, high CPU usage with PHP-FPM.
 
-{\small\textbf{Solution:}} Migrated to Laravel Octane + Swoole for async I/O and in-memory caching. Used coroutines, process-level caching, and DB connection pooling.
+{\small\textbf{Solution:}} Migrated to Laravel Octane + Swoole with coroutines, in-memory caching, and DB connection pooling.
 
 {\small\textbf{Impact:}} Response times \textbf{800ms → 40–60ms}, \textbf{5×} concurrency, \textbf{30–40\%} lower infrastructure costs.
 
 \medskip
 
 \cvevent{On-demand Image Optimization Service}{EdTech Platform}{}{}
-{\small\textbf{Challenge:}} Oversized images served regardless of browser support, causing slow load times and high bandwidth costs.
+{\small\textbf{Challenge:}} Oversized images regardless of browser support, causing slow loads and high bandwidth costs.
 
-{\small\textbf{Solution:}} Built an on-demand image resizing and format conversion service in \textbf{Go} — picks WebP/AVIF via Accept headers, deployed behind \textbf{CloudFront CDN}.
+{\small\textbf{Solution:}} On-demand resizing and WebP/AVIF conversion service in \textbf{Go}, behind \textbf{CloudFront CDN}.
 
-{\small\textbf{Impact:}} Handles \textbf{100K image requests/minute} with CDN-level latency; reduced bandwidth costs through automatic modern format delivery.
+{\small\textbf{Impact:}} \textbf{100K image requests/minute} at CDN-level latency, with lower bandwidth costs.
 
 \medskip
 
 \cvevent{Monolith → Microservices \& Multi-Environment CI/CD}{Expense Management SaaS}{}{}
-{\small\textbf{Challenge:}} Multi-tenant monolith on a single server — manual production-only Docker Compose deploys, no rollback, and a codebase too coupled to scale independently.
+{\small\textbf{Challenge:}} Single-server multi-tenant monolith; manual Docker Compose deploys with no rollback.
 
-{\small\textbf{Solution:}} Decomposed into \textbf{10–15 microservices} on Kubernetes with GitHub Actions CI/CD; designed OCR and payment service architecture and a UI-driven report builder.
+{\small\textbf{Solution:}} \textbf{10–15 microservices} on Kubernetes with GitHub Actions CI/CD, incl. OCR, payment, and report services.
 
-{\small\textbf{Impact:}} Structured \textbf{3-environment pipeline} (dev/staging on DigitalOcean, production on GCP) with weekly releases and automated rollback, enabling a \textbf{6-engineer team} to ship independently.
+{\small\textbf{Impact:}} \textbf{3-environment pipeline} with weekly releases and automated rollback; a \textbf{6-engineer team} ships independently.
+
+\medskip
+
+\cvevent{Production Observability Platform}{SaaS Platform}{}{}
+{\small\textbf{Challenge:}} No visibility into distributed services; production issues took 4+ hours to debug.
+
+{\small\textbf{Solution:}} Distributed tracing, centralized logs, and metrics (Grafana, Prometheus, Loki, Tempo, ELK).
+
+{\small\textbf{Impact:}} MTTR \textbf{4+ hours → 30 minutes}; reached \textbf{99.9\% uptime}.
 
 \medskip
 
 \cvsection{Open Source \& Projects}
 
 \begin{itemize}
-\item \href{https://lizardconsole.github.io/}{\textbf{Lizard}} — AI-powered database console for Postgres, MySQL \& MongoDB; ask questions in plain English, build charts and dashboards across databases (Next.js, TypeScript, DuckDB).
-\item \href{https://minimajs.com}{\textbf{Minima.js}} — TypeScript-first web framework for Node.js and Bun; file-based routing, native Web Standards APIs, context via AsyncLocalStorage, and a unified plugin system. Actively maintained.
-\item \href{https://yacs.in}{\textbf{YACS}} — Real-time chat application without contact sharing (TypeScript, React, MongoDB, Protobuf, WebRTC).
-\item \href{https://www.npmjs.com/package/react-read-otp}{\textbf{react-read-otp}} — React hook for SMS OTP auto-read; \textbf{1k+ weekly downloads}.
+\item \href{https://lizardconsole.github.io/}{\textbf{Lizard}} — AI database console for Postgres, MySQL \& MongoDB: plain-English queries and cross-database dashboards.
+\item \href{https://minimajs.com}{\textbf{Minima.js}} — TypeScript-first web framework for Node.js and Bun with file-based modules and Web Standards APIs.
+\item \href{https://yacs-app.github.io/}{\textbf{YACS}} — Self-hosted chat PWA without sharing contacts; peer-to-peer messaging, calls and files over WebRTC.
+\item \href{https://www.npmjs.com/package/react-read-otp}{\textbf{react-read-otp}} — React hook for SMS OTP auto-read; \textbf{\textasciitilde600 weekly downloads}.
 \item \href{https://md-adil.github.io/jiq/}{\textbf{jiq}} — CLI tool to query/modify data using JavaScript syntax.
 \end{itemize}
 
 \smallskip
 
-Merged contributions to \href{https://github.com/fastify/fastify/pull/4848}{\textbf{Fastify}} (TypeScript plugin typings) and \href{https://github.com/peers/peerjs-server/pull/200}{\textbf{PeerJS Server}} (type fixes) · 15+ packages on \href{https://www.npmjs.com/~adil.sudo}{npmjs.com}
+Merged contributions to \href{https://github.com/fastify/fastify/pull/4848}{\textbf{Fastify}} (TypeScript plugin typings) and \href{https://github.com/peers/peerjs-server/pull/200}{\textbf{PeerJS Server}} (type fixes) · \href{https://www.npmjs.com/~adil.sudo}{25+ npm packages} · \href{https://md-adil.github.io/blog/}{Blog}
 
 \medskip
 
 \cvsection{Education}
 
-\cvevent{Bachelor of Commerce}{University of Delhi}{2010 -- 2013}{}
+\textbf{Bachelor of Commerce}, University of Delhi (2010 -- 2013)
 
 \end{document}
