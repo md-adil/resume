@@ -348,7 +348,7 @@
 }
 
 \newcommand{\cvtag}[1]{%
-  \tikz[baseline]\node[anchor=base,draw=body!30,rounded corners,inner xsep=1ex,inner ysep =0.75ex,text height=1.5ex,text depth=.25ex]{#1};
+  \tikz[baseline]\node[anchor=base,draw=body!30,rounded corners,inner xsep=1ex,inner ysep =0.75ex,text height=1.5ex,text depth=.25ex]{#1};%
 }
 
 % v1.6: Use accsupp so that the actual numeric value is copied/pasted
@@ -504,9 +504,11 @@
 % Custom commands
 
 % Define a macro for skill sections
+\newlength{\cvtaggap}\setlength{\cvtaggap}{3pt}
 \newcommand{\skillsection}[2]{%
+  {\setlength{\lineskip}{\cvtaggap}\setlength{\lineskiplimit}{\cvtaggap}%
   \textbf{#1}\\[0.1cm]%
   \foreach \skill in {#2} {%
-    \small{\cvtag{\skill}}%
-  }%
+    \small{\cvtag{\skill}}\hspace{\cvtaggap}%
+  }\par}%
 }
